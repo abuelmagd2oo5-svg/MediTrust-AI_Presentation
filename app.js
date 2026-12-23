@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MediTrust AI — 29-Slide Full-Screen Interactive Defense Engine
+   MediTrust AI — 28-Slide Full-Screen Interactive Defense Engine
    3D Depth / Zoom / Silk Transitions · Live Simulators · Embedded Demo Videos
    ========================================================================== */
 
@@ -8,7 +8,7 @@
 
   const stage = document.getElementById('deckStage');
   const slides = Array.from(document.querySelectorAll('.slide'));
-  const totalSlides = slides.length; // 29
+  const totalSlides = slides.length; // 28
   const progressFill = document.getElementById('deckProgress');
   const dockCounter = document.getElementById('dockCounter');
   const presenterDock = document.getElementById('presenterDock');
@@ -18,7 +18,7 @@
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxCap = document.getElementById('lightboxCap');
 
-  let current = 1; // 1-indexed (1..29)
+  let current = 1; // 1-indexed (1..28)
   let wakeTimer = null;
 
   /* ------------------------------------------------------------------------
@@ -31,8 +31,8 @@
     { label: 'VERIFICATION', slide: 14 },
     { label: 'PRIVACY', slide: 18 },
     { label: 'SMART BAND', slide: 19 },
-    { label: 'VALIDATION', slide: 23 },
-    { label: 'DEMOS', slide: 27 },
+    { label: 'VALIDATION', slide: 22 },
+    { label: 'DEMOS', slide: 26 },
   ];
 
   slides.forEach((s) => {
@@ -589,48 +589,7 @@
     });
   }
 
-  /* ------------------------------------------------------------------------
-     11. SLIDE 21: LIVE 7-CHECK NFC TAP SIMULATOR
-     ------------------------------------------------------------------------ */
-  let s21Mode = 'auth';
-  let s21Timers = [];
-  const s21Checks = Array.from(document.querySelectorAll('#s21Checks .chk'));
-  const s21Result = document.getElementById('s21Result');
 
-  document.querySelectorAll('#s21Modes .btn-outline').forEach((b) => {
-    b.addEventListener('click', () => {
-      document.querySelectorAll('#s21Modes .btn-outline').forEach((x) => x.classList.remove('active'));
-      b.classList.add('active');
-      s21Mode = b.dataset.m;
-    });
-  });
-
-  document.getElementById('s21TapBtn').addEventListener('click', () => {
-    s21Timers.forEach(clearTimeout);
-    s21Timers = [];
-    s21Checks.forEach((c) => c.classList.remove('pass', 'fail'));
-    s21Result.innerHTML = '<strong style="color:#5eead4;">[NFC TAP]</strong> Reading ≈ 342 B signed payload from passive NTAG215 (0% battery)...';
-
-    const failIdx = s21Mode === 'unauth' ? 0 : s21Mode === 'clone' ? 3 : -1;
-    s21Checks.forEach((chk, i) => {
-      s21Timers.push(setTimeout(() => {
-        if (failIdx !== -1 && i > failIdx) return;
-        if (i === failIdx) {
-          chk.classList.add('fail');
-          s21Result.innerHTML = s21Mode === 'unauth'
-            ? '<strong style="color:#fca5a5;">[REJECTED · CHECK 01]</strong> Unauthenticated phone sees only opaque ciphertext: <code>a4f9 8c2e 71b0 55d2 ...</code>'
-            : '<strong style="color:#fca5a5;">[CLONE BLOCKED · CHECK 04]</strong> Hardware tagUid / keyId matched cached responder blocklist (UC-25).';
-          return;
-        }
-        chk.classList.add('pass');
-        if (i === s21Checks.length - 1) {
-          s21Result.innerHTML =
-            '<strong style="color:#34d399;">[DECRYPTED IN 1.38 s ≤ 2 s · S_VER ONLY]</strong><br/>' +
-            'Patient Profile · Blood Group: <strong style="color:#5eead4;">A+ (S_VER)</strong> · Allergy: <strong style="color:#fbbf24;">Penicillin</strong> · Local audit log queued.';
-        }
-      }, 170 * (i + 1)));
-    });
-  });
 
   /* ------------------------------------------------------------------------
      12. SLIDE 22: LIVE SSD1306 OLED EDGE SOS STATE MACHINE
