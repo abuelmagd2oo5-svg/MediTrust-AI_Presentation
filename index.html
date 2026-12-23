@@ -927,33 +927,80 @@
       </div>
       <div class="slide-head stagger d1">
         <h2>Cryptographic Offline Read &amp; <em>Delayed Audit Sync</em></h2>
-        <p>Verified responders decrypt the ≈ 342-byte profile (≤ 504 B tag) locally in ≤ 2 s—click <strong>Tap NFC Band</strong> to test all 7 anti-tamper checks live.</p>
+        <p>Verified responders decrypt the ≈ 342-byte emergency profile (≤ 504 B tag) locally in ≤ 2 s while defeating unauthorized scans, cloning, and theft.</p>
       </div>
       <div class="slide-body">
-        <div class="grid-2-wide" style="align-items:stretch;">
-          <div class="zoom-frame stagger d2" data-zoom="assets/image13.png" data-cap="FIG. 4.12 · Offline Emergency Read and Delayed Audit Sync" style="padding:8px;max-height:415px;">
-            <img src="assets/image13.png" alt="Figure 4.12 Offline Emergency Read" />
-            <span class="zoom-pill">FIG. 4.12 · Click to Zoom ⤢</span>
+        <div class="grid-2" style="align-items:stretch;gap:20px;">
+          <!-- Left Column: KPIs + Envelope Anatomy + Live NFC Tap Console -->
+          <div class="stagger d2" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+            <div class="grid-3" style="gap:10px;">
+              <div class="card" style="padding:12px 10px;text-align:center;border-top:3px solid var(--teal-deep);">
+                <div style="font-family:var(--f-display);font-size:2rem;line-height:1;color:var(--teal-deep);">≈ 342 B</div>
+                <div style="font-size:0.71rem;color:var(--ink-2);margin-top:3px;">Payload (≤ 504 B tag)</div>
+              </div>
+              <div class="card" style="padding:12px 10px;text-align:center;border-top:3px solid var(--teal-mid);">
+                <div style="font-family:var(--f-display);font-size:2rem;line-height:1;color:var(--teal-deep);">7</div>
+                <div style="font-size:0.71rem;color:var(--ink-2);margin-top:3px;">Local responder checks</div>
+              </div>
+              <div class="card" style="padding:12px 10px;text-align:center;border-top:3px solid var(--amber);">
+                <div style="font-family:var(--f-display);font-size:2rem;line-height:1;color:var(--amber-deep);">≤ 2 s</div>
+                <div style="font-size:0.71rem;color:var(--ink-2);margin-top:3px;">Offline read-to-display</div>
+              </div>
+            </div>
+
+            <!-- Cryptographic Envelope Breakdown -->
+            <div class="card" style="padding:13px 16px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span class="card-label" style="margin:0;">SIGNED NTAG215 ENVELOPE (H || N || C || T || σ)</span>
+                <span style="font-family:var(--f-mono);font-size:0.66rem;color:var(--ink-2);">0% BATTERY · NO NETWORK</span>
+              </div>
+              <div style="display:grid;grid-template-columns:15% 13% 38% 14% 20%;gap:4px;font-family:var(--f-mono);font-size:0.68rem;color:#fff;text-align:center;">
+                <div style="padding:7px 4px;border-radius:7px;background:#1e3a5f;" title="Format version, keyId, expiry">H · Hdr</div>
+                <div style="padding:7px 4px;border-radius:7px;background:#0369a1;" title="AES-GCM 96-bit Nonce">N · IV</div>
+                <div style="padding:7px 4px;border-radius:7px;background:var(--teal-deep);font-weight:700;" title="CBOR S_EMERG encrypted with AES-256-GCM">C · AES-256-GCM</div>
+                <div style="padding:7px 4px;border-radius:7px;background:#0d9488;" title="128-bit GCM Auth Tag">T · Tag</div>
+                <div style="padding:7px 4px;border-radius:7px;background:var(--amber-deep);font-weight:700;" title="ECDSA P-256 Signature">σ · P-256</div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;">
+                <span class="pill pill-teal">CBOR</span>
+                <span class="pill pill-teal">AES-256-GCM</span>
+                <span class="pill pill-teal">ECDSA P-256</span>
+                <span class="pill pill-teal">HKDF-SHA256</span>
+              </div>
+            </div>
+
+            <!-- Interactive Live NFC Tap Simulator -->
+            <div class="card" style="background:var(--dark-1);color:#fff;padding:14px 16px;display:flex;flex-direction:column;gap:9px;flex:1;justify-content:space-between;">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;" id="s21Modes">
+                <button class="btn-outline active" data-m="auth">✓ Authorized Responder</button>
+                <button class="btn-outline" data-m="unauth">✗ Unauth Phone</button>
+                <button class="btn-outline" data-m="clone">✗ Cloned Tag</button>
+              </div>
+              <button class="btn-action" id="s21TapBtn" style="width:100%;justify-content:center;padding:9px 14px;">📡 Tap Passive NFC Band Offline (0% Battery)</button>
+              <div id="s21Result" style="padding:10px 12px;border-radius:10px;background:rgba(0,0,0,0.34);border:1px solid rgba(94,234,212,0.25);color:#e2e8f0;font-family:var(--f-mono);font-size:0.72rem;line-height:1.45;">
+                <strong style="color:#5eead4;">[RESPONDER TERMINAL READY]</strong><br/>
+                Select a scenario above and press <strong>Tap Passive NFC Band</strong> to run all 7 anti-tamper checks live.
+              </div>
+            </div>
           </div>
-          <div class="stagger d3" style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
-            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;" id="s21Modes">
-              <button class="btn-outline active" data-m="auth">✓ Responder</button>
-              <button class="btn-outline" data-m="unauth">✗ Unauth Phone</button>
-              <button class="btn-outline" data-m="clone">✗ Cloned Tag</button>
-              <button class="btn-action" id="s21TapBtn" style="margin-left:auto;">📡 Tap NFC Band</button>
+
+          <!-- Right Column: Spacious 7 Local Checks + Delayed Audit Sync & Revocation -->
+          <div class="stagger d3" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+            <div class="card" style="padding:16px 18px;flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+              <div class="card-label" style="margin-bottom:8px;">SEVEN LOCAL CHECKS (ANTI-TAMPER &amp; ANTI-CLONING)</div>
+              <div class="check-list" id="s21Checks" style="gap:7px;">
+                <div class="chk" style="padding:8px 12px;font-size:0.8rem;"><span class="chk-num">01</span><span><strong>LocalPolicyOK</strong> &amp; format version validated</span></div>
+                <div class="chk" style="padding:8px 12px;font-size:0.8rem;"><span class="chk-num">02</span><span><strong>ECDSA P-256</strong> signature verified before decrypting</span></div>
+                <div class="chk" style="padding:8px 12px;font-size:0.8rem;"><span class="chk-num">03</span><span>Payload expiry timestamp &amp; freshness valid</span></div>
+                <div class="chk" style="padding:8px 12px;font-size:0.8rem;"><span class="chk-num">04</span><span>Key ID &amp; hardware <code>tagUid</code> not blocklisted (anti-clone)</span></div>
+                <div class="chk" style="padding:8px 12px;font-size:0.8rem;"><span class="chk-num">05</span><span>Matching epoch key found &amp; HKDF-SHA256 derived</span></div>
+                <div class="chk" style="padding:8px 12px;font-size:0.8rem;"><span class="chk-num">06</span><span><strong>AES-256-GCM</strong> decrypt &amp; authenticate ciphertext tag</span></div>
+                <div class="chk" style="padding:8px 12px;font-size:0.8rem;"><span class="chk-num">07</span><span>Render verified <strong>S_EMERG</strong> facts &amp; queue local audit log</span></div>
+              </div>
             </div>
-            <div class="check-list" id="s21Checks">
-              <div class="chk"><span class="chk-num">01</span><span>LocalPolicyOK &amp; format version validated</span></div>
-              <div class="chk"><span class="chk-num">02</span><span>ECDSA P-256 signature verified before decrypting</span></div>
-              <div class="chk"><span class="chk-num">03</span><span>Payload expiry timestamp valid</span></div>
-              <div class="chk"><span class="chk-num">04</span><span>Key ID &amp; hardware tagUid not blocklisted (anti-clone)</span></div>
-              <div class="chk"><span class="chk-num">05</span><span>Matching epoch key found in responder keystore</span></div>
-              <div class="chk"><span class="chk-num">06</span><span>AES-256-GCM decrypt &amp; authenticate tag</span></div>
-              <div class="chk"><span class="chk-num">07</span><span>Render verified S_EMERG facts &amp; queue audit log</span></div>
-            </div>
-            <div id="s21Result" style="padding:9px 12px;border-radius:10px;background:var(--dark-1);color:#e2e8f0;font-family:var(--f-mono);font-size:0.71rem;line-height:1.45;">
-              <strong style="color:#5eead4;">CBOR · AES-256-GCM · ECDSA P-256 · HKDF-SHA256</strong><br/>
-              Privacy &amp; theft defense: Lost bands revoke via epoch rotation &amp; blocklist (UC-25; offline readers enforce after next refresh or expiry).
+
+            <div class="card" style="padding:12px 16px;border-left:4px solid var(--teal-deep);background:var(--white);font-size:0.75rem;color:var(--ink-1);line-height:1.45;">
+              <strong style="color:var(--teal-deep);">Delayed Audit Sync &amp; Theft Defense:</strong> Queued encrypted <code>EMERGENCY_READ</code> logs sync idempotently via <code>POST /band/sync</code> once online. Unauthenticated phones see opaque ciphertext; lost bands revoke via epoch rotation &amp; blocklist (UC-25; offline readers enforce after next refresh or expiry).
             </div>
           </div>
         </div>

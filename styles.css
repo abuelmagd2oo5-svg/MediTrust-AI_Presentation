@@ -1159,3 +1159,15 @@ body.laser-on .laser-dot { display: block; }
 @media (max-width: 1180px) {
   .overview-grid { grid-template-columns: repeat(4, 1fr); }
 }
+
+[style*="var(--dark-1)"] .btn-outline {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #e2e8f0;
+}
+[style*="var(--dark-1)"] .btn-outline.active,
+[style*="var(--dark-1)"] .btn-outline:hover {
+  background: var(--teal-bright);
+  border-color: var(--teal-bright);
+  color: #05201d;
+}
